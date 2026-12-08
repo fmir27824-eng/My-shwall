@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mir Shawals Kashmir</title>
+<meta name="theme-color" content="#8a3b2e">
+<style>
+:root{--bg:#faf7f2;--card:#fff;--tx:#2a2420;--mu:#7a6e64;--ac:#8a3b2e;--ln:#e6ddd1;--red:#c0392b;--ok:#2e7d4f;--bl:#1f5fbf;--bd:#cbbca9;--hd:#f1e9dd;--or:#c26a00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1714;--card:#262019;--tx:#f1e9df;--mu:#a89b8d;--ac:#d98a76;--ln:#3a3128;--red:#ff7b6b;--ok:#6fcf97;--bl:#7ab0ff;--bd:#4a3d31;--hd:#2f2720;--or:#ffb454}}
+:root[data-theme="dark"]{--bg:#1b1714;--card:#262019;--tx:#f1e9df;--mu:#a89b8d;--ac:#d98a76;--ln:#3a3128;--red:#ff7b6b;--ok:#6fcf97;--bl:#7ab0ff;--bd:#4a3d31;--hd:#2f2720;--or:#ffb454}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:16px;text-align:center;border-bottom:1px solid var(--ln)}
+h1{margin:0;font:600 22px Georgia,serif;color:var(--ac)}
+header small{color:var(--mu)}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+nav button{flex:none;padding:9px 14px;border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:20px;font:inherit}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{padding:0 12px 40px;max-width:760px;margin:auto}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--mu);margin:8px 0 3px}
+input,select{width:100%;padding:10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.btn{margin-top:12px;width:100%;padding:11px;border:0;border-radius:8px;background:var(--ac);color:#fff;font:600 15px inherit}
+.btn.alt{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:6px 5px;border:1px solid var(--bd);text-align:left;white-space:nowrap}
+th{color:var(--mu);font-weight:600;font-size:12px;background:var(--hd)}
+.r{text-align:right}.red{color:var(--red)}.or{color:var(--or)}.grn{color:var(--ok)}.blu{color:var(--bl)}.ok{color:var(--ok)}
+.x{border:0;background:none;color:var(--mu);font-size:18px}
+.tot{display:flex;justify-content:space-between;gap:8px;text-align:center}
+.tot div{flex:1;padding:10px;border-radius:8px;background:var(--bg);border:1px solid var(--ln)}
+.tot b{display:block;font-size:17px}.tot span{font-size:12px;color:var(--mu)}
+.mu{color:var(--mu);font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.tile{padding:24px 10px;border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:14px;font:600 16px system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:8px}.tile span{font-size:32px}
+#ed{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:90;display:none;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px 16px 28px}
+#dlg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:150;display:none;align-items:center;justify-content:center;padding:20px}
+.dbox{background:var(--card);color:var(--tx);border:1px solid var(--ln);border-radius:14px;padding:18px;max-width:340px;width:100%}
+#lock{position:fixed;inset:0;background:var(--bg);z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
+.dots{display:flex;gap:12px}.dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--ac)}.dot.f{background:var(--ac)}
+.pad{display:grid;grid-template-columns:repeat(3,72px);gap:12px}.pad button{height:64px;border-radius:50%;border:1px solid var(--ln);background:var(--card);color:var(--tx);font:600 24px system-ui,sans-serif}
+#lock .err{color:var(--red);min-height:20px;font-size:14px}
+.lg{font-size:11.5px}.lg th,.lg td{padding:5px 2px;white-space:normal}.lg th{font-size:11px}.lg td:nth-child(1),.lg .r{white-space:nowrap}
+.rc{font-size:12.5px}.rc th,.rc td{white-space:normal;padding:6px 4px}.rc .r{white-space:nowrap}
+@media print{nav,header,.noprint{display:none!important}}
+</style><script async src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.12.2/firebase-app-compat.min.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.12.2/firebase-auth-compat.min.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.12.2/firebase-firestore-compat.min.js"></script>
+</head>
+<body>
+<header><h1>Mir Shawals Kashmir</h1><small>Business ledger</small></header>
+<nav id="nav"></nav>
+<main id="v"></main>
+<div id="ed"></div>
+<div id="lock"></div>
+<div id="dlg"></div>
+<script>
+var db={c:[],e:[]},tab='h',sel='',rdate='',lf='',tp='',ip='',cur={t:'',cid:'',d:'',rno:'',cat:''};
+try{var s=localStorage.getItem('msk');if(s)db=JSON.parse(s)}catch(e){}
+try{var _t=localStorage.getItem('msk_theme');if(_t=='light'||_t=='dark')document.documentElement.setAttribute('data-theme',_t)}catch(e){}
+function save(){try{localStorage.setItem('msk',JSON.stringify(db))}catch(e){}cloudQueue()}
+function $(i){return document.getElementById(i)}
+function h(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function n(x){return Number(x)||0}
+function m(x){return n(x).toLocaleString('en-IN',{maximumFractionDigits:2})}
+function cname(id){var c=db.c.filter(function(c){return c.id==id})[0];return c?c.name:'?'}
+var tabs=[['h','⌂ Home'],['c','Data Entry'],['i','Issue Items'],['r','Received / Return'],['p','Payment'],['s','Stable'],['f','Search item'],['l','Ledger'],['t','Item Totals'],['g','Settings']];
+function nav(){if(tab!='h'){var cur=tabs.filter(function(t){return t[0]==tab})[0];$('nav').innerHTML='<button class="on" onclick="go(\'h\')">⌂ Home</button><b style="align-self:center;padding-left:6px">'+cur[1]+' · '+ylab()+(bk=='m'?' · 🔒 Merchants':'')+'</b>';return}$('nav').innerHTML=tab=='h'?'':tabs.map(function(t){return '<button class="'+(tab==t[0]?'on':'')+'" onclick="go(\''+t[0]+'\')">'+t[1]+'</button>'}).join('')}
+function go(t){tab=t;render()}
+function copts(){return '<option value="">Select '+(bk=='m'?'merchant':'customer')+'</option>'+db.c.filter(function(c){return (c.kind=='m')==(bk=='m')}).map(function(c){return '<option value="'+c.id+'"'+(sel==c.id?' selected':'')+'>'+h(c.name)+'</option>'}).join('')}
+function dateField(g){return '<label>Date</label><input type="date" id="d" value="'+(g&&cur.t==g&&cur.d?cur.d:dd())+'">'}
+function catGuess(item){var w=String(item||'').trim().split(/\s+/)[0]||'';return w?w.charAt(0).toUpperCase()+w.slice(1).toLowerCase():''}
+function catOf(e){return e.cat||catGuess(e.item)}
+function cats(){var l=[],seen={};function add(c){if(!c)return;var k=c.toLowerCase();if(!seen[k]){seen[k]=1;l.push(c)}}
+  (db.cats||[]).forEach(add);db.e.forEach(function(e){if(e.type=='pay'||e.type=='stable')return;add(catOf(e))});
+  return l.sort(function(a,b){return a.toLowerCase()<b.toLowerCase()?-1:1})}
+function autoCat(inp){var s=$('cat');if(!s||s.dataset.man=='1')return;var v=catGuess(inp.value);if(!v){s.value='';return}
+  var has=false;for(var i=0;i<s.options.length;i++)if(s.options[i].value.toLowerCase()==v.toLowerCase()){v=s.options[i].value;has=true}
+  if(!has)s.insertBefore(new Option(v,v),s.lastElementChild);s.value=v}
+function catSel(id,val){var L=cats();if(val&&L.indexOf(val)<0)L.push(val);return '<label>Category</label><select id="'+id+'" onchange="this.dataset.man=1;catChg(this)"><option value="">— None —</option>'+L.map(function(c){return '<option value="'+h(c)+'"'+(c==val?' selected':'')+'>'+h(c)+'</option>'}).join('')+'<option value="__new">+ New category…</option></select>'}
+async function catChg(s){
+  if(s.value!='__new')return;
+  var v=await askText('New category name');v=v&&v.trim();
+  if(!v){s.value='';return}
+  var ex=cats().filter(function(x){return x.toLowerCase()==v.toLowerCase()})[0];
+  if(ex)v=ex;else{if(!db.cats)db.cats=[];db.cats.push(v);save()}
+  var has=false;for(var i=0;i<s.options.length;i++)if(s.options[i].value==v)has=true;
+  if(!has)s.insertBefore(new Option(v,v),s.lastElementChild);
+  s.value=v;
+}
+function catTbl(es){
+  var t={},nm={};
+  es.forEach(function(e){if(e.type=='pay'||e.type=='stable')return;var k=catOf(e);var kl=k.toLowerCase();if(!nm[kl])nm[kl]=k;k=kl;var r=t[k]||(t[k]={iq:0,rq:0,tq:0,ra:0});
+    if(e.type=='issue')r.iq+=e.qty;else if(e.type=='ret'){r.tq+=e.qty;r.ra+=e.amt}else{r.rq+=e.qty;r.ra+=e.amt}});
+  var T={iq:0,rq:0,tq:0,ra:0};
+  var keys=Object.keys(t).sort(function(a,b){return a==''?1:b==''?-1:(a.toLowerCase()<b.toLowerCase()?-1:1)});
+  var rows=keys.map(function(k){var r=t[k];for(var f in T)T[f]+=r[f];return '<tr><td>'+(k?h(nm[k]):'<span class="mu">No category</span>')+'</td><td class="r red">'+m(r.iq)+'</td><td class="r">'+m(r.rq)+'</td><td class="r or">'+m(r.tq)+'</td><td class="r"><b>'+m(r.rq-r.iq-r.tq)+'</b></td></tr>'}).join('');
+  var tot=rows?'<tr><th>Total</th><th class="r red">'+m(T.iq)+'</th><th class="r">'+m(T.rq)+'</th><th class="r or">'+m(T.tq)+'</th><th class="r">'+m(T.rq-T.iq-T.tq)+'</th></tr>':'';
+  return '<div class="tw"><table><tr><th>Category</th><th class="r">Issued qty</th><th class="r">Received qty</th><th class="r">Return qty</th><th class="r">Balance qty</th></tr>'+(rows+tot||'<tr><td class="mu">No entries yet</td></tr>')+'</table></div><div class="mu" style="margin-top:6px">Balance qty = Received − Issued − Return, for this year book only.</div>'}
+function grp(t){return t=='ret'?'recv':t}
+function rv(g){return cur.t==g?h(cur.rno):''}
+function newRc(){cur={t:'',cid:'',d:'',rno:'',cat:''};render()}
+function rpanel(g){
+  if(cur.t!=g||!cur.rno)return '';
+  var l=db.e.filter(function(e){return e.cid==cur.cid&&e.date==cur.d&&(e.rno||'')==cur.rno&&grp(e.type)==g}).sort(function(a,b){return a.id-b.id});
+  var tq=0,ta=0;
+  var rows=l.map(function(e){var q=e.type=='ret'?-e.qty:(e.qty||0);tq+=q;ta+=e.amt||0;return '<tr onclick="editE('+e.id+')" style="cursor:pointer"><td>'+h(g=='pay'?pmode(e):e.item)+'</td>'+(g=='pay'?'':'<td class="r">'+m(q)+'</td>')+(g=='issue'?'':'<td class="r">'+m(e.amt)+'</td>')+'</tr>'}).join('');
+  var hd='<tr><th>'+(g=='pay'?'Mode':'Item')+'</th>'+(g=='pay'?'':'<th class="r">Qty</th>')+(g=='issue'?'':'<th class="r">Amount</th>')+'</tr>';
+  var tr='<tr><th>Total</th>'+(g=='pay'?'':'<th class="r">'+m(tq)+'</th>')+(g=='issue'?'':'<th class="r">'+m(ta)+'</th>')+'</tr>';
+  return '<div class="card"><b>Receipt No '+h(cur.rno)+' — '+h(cname(cur.cid))+'</b><div class="mu">'+l.length+' '+(l.length==1?'entry':'entries')+' on this receipt · '+h(cur.d)+'. Receipt No and date are kept, so you can add the next entry on the same receipt. Change the Receipt No for a new one.</div><div class="tw"><table>'+hd+rows+tr+'</table></div><button class="btn alt" onclick="newRc()">Start new receipt</button></div>'}
+function render(){nav();var f={h:vH,c:vC,m:vM,i:vI,r:vR,x:vX,p:vP,s:vS,f:vF,l:vL,t:vT,g:vG}[tab];$('v').innerHTML=f();if(tab=='f')srch()}
+function bkText(){return 'MSKBACKUP1:'+btoa(unescape(encodeURIComponent(JSON.stringify(db))))}
+async function copyBackup(){
+  var t=bkText(),ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
+  var ta=$('bt');ta.value=t;ta.focus();ta.select();
+  try{if(!ok)ok=document.execCommand('copy')}catch(e){}
+  say(ok?'Backup copied. Paste it in WhatsApp, Notes or email and keep it safe.':'Select all the text in the box, copy it, and paste it somewhere safe.');
+}
+async function restoreText(){
+  var t=($('bt').value||'').trim();if(!t)return say('Paste your backup text in the box first.');
+  try{if(t.indexOf('MSKBACKUP1:')==0)t=decodeURIComponent(escape(atob(t.slice(11))));var o=JSON.parse(t);if(!Array.isArray(o.c)||!Array.isArray(o.e))throw 0;if(!await askYes('Replace all current data with this backup?'))return;db=o;save();render();say('Backup restored')}catch(e){say('This is not a valid backup text.')}
+}
+function applyTheme(){var t='auto';try{t=localStorage.getItem('msk_theme')||'auto'}catch(e){}var r=document.documentElement;if(t=='light'||t=='dark')r.setAttribute('data-theme',t);else r.removeAttribute('data-theme');var mc=document.querySelector('meta[name=theme-color]');if(mc)mc.setAttribute('content',getComputedStyle(r).getPropertyValue('--ac').trim()||'#8a3b2e')}
+function setTheme(v){try{localStorage.setItem('msk_theme',v)}catch(e){}applyTheme()}
+
+/* ===== Demo data (for testing entries) ===== */
+function demoGen(){
+  var seed=12345;function rnd(){seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff}
+  function pick(a){return a[Math.floor(rnd()*a.length)]}
+  function ri(a,b){return a+Math.floor(rnd()*(b-a+1))}
+  var C=[['Ghulam Nabi Dar','9906112233','Nowhatta, Srinagar','c'],['Abdul Rashid Mir','9419004455','Zainakadal, Srinagar','c'],['Showkat Ahmad','9797223344','Khanyar, Srinagar','c'],['Mohammad Yousuf','9906556677','Rainawari, Srinagar','c'],['Bashir Ahmad Lone','9858334455','Safakadal, Srinagar','c'],['Fayaz Ahmad Bhat','9622778899','Ali Kadal, Srinagar','c'],['Haji Ghulam Hassan','9419118899','Lal Chowk, Srinagar','m'],['Kashmir Wool Traders','9906887766','Maisuma, Srinagar','m'],['Dar Brothers','9797445566','Batamaloo, Srinagar','m']];
+  var items=['Pashmina shawl','Kani shawl','Sozni shawl','Wool stole','Aari work shawl','Phiran','Wool scarf','Tilla work shawl','Jamawar shawl'];
+  var rates={'Pashmina shawl':4200,'Kani shawl':9500,'Sozni shawl':7200,'Wool stole':850,'Aari work shawl':2400,'Phiran':1800,'Wool scarf':450,'Tilla work shawl':3600,'Jamawar shawl':6100};
+  var cs=[],es=[],cid=9100000000000,eid=9200000000000,rc=1,chq=100200;
+  C.forEach(function(x,i){cs.push({id:cid+i,kind:x[3],name:x[0],mobile:x[1],addr:x[2],demo:1})});
+  var now=today(),yrs=['2022','2023','2024','2025','2026'];
+  function dstr(y,mo,d){return y+'-'+('0'+mo).slice(-2)+'-'+('0'+d).slice(-2)}
+  function add(e){if(e.date>now)return;e.id=eid++;e.demo=1;es.push(e)}
+  yrs.forEach(function(y){
+    cs.forEach(function(c){
+      for(var mo=1;mo<=12;mo++){
+        if(rnd()<0.45)continue;
+        var it=pick(items),rt=rates[it]+ri(-5,5)*20,iq=ri(2,12);
+        var d1=ri(1,12);
+        add({cid:c.id,type:'issue',date:dstr(y,mo,d1),item:it,rno:'R'+(rc++),qty:iq});
+        var rq=Math.max(1,iq-ri(0,3));
+        add({cid:c.id,type:'recv',date:dstr(y,mo,Math.min(28,d1+ri(5,15))),item:it,rno:'R'+(rc++),qty:rq,rate:rt,amt:rq*rt});
+        if(rnd()<0.2){var tq=ri(1,2);add({cid:c.id,type:'ret',date:dstr(y,mo,Math.min(28,d1+ri(10,16))),item:it,rno:'R'+(rc++),qty:tq,rate:rt,amt:-tq*rt})}
+        if(rnd()<0.25){var raw=ri(1,6)+pick([0,0.25,0.4,0.5,0.6,0.75]),sq=sr(raw);add({cid:c.id,type:'stable',date:dstr(y,mo,ri(15,28)),item:pick(items),rawq:raw,qty:sq,rate:rt,amt:Math.round(sq*rt*100)/100})}
+        if(rnd()<0.6){var ch=rnd()<0.4,pa=ri(5,60)*1000;add({cid:c.id,type:'pay',date:dstr(y,mo,ri(18,28)),amt:pa,mode:ch?'Cheque':'Cash',chq:ch?String(chq++):''})}
+      }
+    })
+  });
+  return{c:cs,e:es,y:yrs}
+}
+async function demoLoad(){
+  if(db.c.some(function(c){return c.demo}))return say('Demo data is already loaded. Remove it first to reload.');
+  if(!await askYes('Add demo customers, merchants and entries for 2022-2026? Your real data is not touched, and the demo can be removed later.'))return;
+  var g=demoGen();db.c=db.c.concat(g.c);db.e=db.e.concat(g.e);save();render();say('Demo data added: '+g.c.length+' parties and '+g.e.length+' entries. Use the year selector to switch between 2022-2026.')
+}
+async function demoRemove(){
+  if(!db.c.some(function(c){return c.demo})&&!db.e.some(function(e){return e.demo}))return say('There is no demo data.');
+  if(!await askYes('Remove all demo parties and entries? Your real data stays.'))return;
+  db.c=db.c.filter(function(c){return !c.demo});db.e=db.e.filter(function(e){return !e.demo});save();render();say('Demo data removed.')
+}
+function demoCard(){return '<div class="card"><b>Demo data</b><div class="mu">Fills 2022-2026 with sample customers, merchants and every entry type so you can check the screens. It can be removed in one tap.</div><button class="btn" onclick="demoLoad()">Load demo data</button><button class="btn alt" onclick="demoRemove()">Remove demo data</button></div>'}
+function vG(){var t='auto';try{t=localStorage.getItem('msk_theme')||'auto'}catch(e){}return '<div class="card"><b>Appearance</b><label>Theme</label><select onchange="setTheme(this.value)">'+[['auto','Automatic (follow phone)'],['light','Light'],['dark','Dark']].map(function(o){return '<option value="'+o[0]+'"'+(t==o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select><div class="mu" style="margin-top:6px">Your choice is remembered on this device.</div></div>'+demoCard()+impCard()+bkCard()}
+function bkCard(){return '<div class="card"><b>Backup &amp; restore</b><div class="mu">Entries are stored only on this device. Take a backup regularly.</div><button class="btn" onclick="backup()">Backup data</button><label>Restore from backup file</label><input type="file" accept=".json,application/json" onchange="restore(this)"><label>Or use text (works everywhere)</label><button class="btn alt" onclick="copyBackup()">Copy backup text</button><textarea id="bt" rows="3" style="width:100%;margin-top:8px;padding:10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit" placeholder="Paste backup text here, then tap Restore from text"></textarea><button class="btn alt" onclick="restoreText()">Restore from text</button></div>'}
+function vC(){
+  var M=bk=='m',CL=db.c.filter(function(c){return (c.kind=='m')==M});var list=CL.map(function(c){return '<tr><td>'+h(c.name)+'</td><td>'+h(c.mobile)+' '+callL(c.mobile)+'</td><td>'+h(c.addr)+'</td><td><button class="x" onclick="editC('+c.id+')">✎</button><button class="x" onclick="delC('+c.id+')">×</button></td></tr>'}).join('');
+  return '<div class="card"><b>New '+(M?'merchant':'customer')+'</b><label>Name</label><input id="n"><label>Mobile number</label><div style="position:relative"><input id="mo" type="tel" placeholder="Type number or tap 📇 to import" style="padding-right:48px"><button type="button" onclick="pickContact()" title="Import from contacts" style="position:absolute;right:4px;top:4px;height:34px;width:40px;border:0;background:transparent;font-size:22px;cursor:pointer">📇</button></div><input type="file" id="cf" accept=".vcf,.csv,text/vcard,text/csv,text/x-vcard" style="display:none" onchange="loadContacts(this)"><div id="cpick"></div><label>Address</label><input id="ad"><button class="btn" onclick="addC()">Save '+(M?'merchant':'customer')+'</button></div>'+
+  '<div class="card"><b>'+(M?'Merchants':'Customers')+' ('+CL.length+')</b><div class="tw"><table><tr><th>Name</th><th>Mobile</th><th>Address</th><th></th></tr>'+(list||'<tr><td class="mu">No '+(M?'merchants':'customers')+' yet</td></tr>')+'</table></div></div>'+impCard()+'<div class="card"><b>Backup &amp; restore</b><div class="mu">Entries are stored only on this device. Take a backup regularly.</div><button class="btn" onclick="backup()">Backup data</button><label>Restore from backup file</label><input type="file" accept=".json,application/json" onchange="restore(this)"><label>Or use text (works everywhere)</label><button class="btn alt" onclick="copyBackup()">Copy backup text</button><textarea id="bt" rows="3" style="width:100%;margin-top:8px;padding:10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit" placeholder="Paste backup text here, then tap Restore from text"></textarea><button class="btn alt" onclick="restoreText()">Restore from text</button></div>'+(bk=='c'?cloudCard():'')}
+function fillC(nm,tel){if(nm&&!$('n').value.trim())$('n').value=nm;if(tel)$('mo').value=String(tel).replace(/[^\d+]/g,'')}
+function fileFallback(){var f=$('cf');if(!f)return;var c=$('cpick');if(c)c.innerHTML='<div class="mu" style="margin-top:6px">Your phone does not allow direct access here. Choose your exported contacts file (.vcf or .csv).</div>';f.click()}
+function showCP(){$('cpick').innerHTML='<input id="cq" style="margin-top:8px" placeholder="Search '+CT.length+' contacts" oninput="listCT()" autocomplete="off"><div id="cl"></div>';listCT()}
+async function pickContact(){
+  try{
+    var P=window.Capacitor&&Capacitor.Plugins;
+    if(P&&P.Contacts&&P.Contacts.getContacts){
+      var pm=await P.Contacts.requestPermissions();
+      if(pm&&pm.contacts&&pm.contacts!='granted')return say('Contacts permission was not allowed. Allow it in phone Settings > Apps > Mir Shawals Kashmir > Permissions.');
+      var r=await P.Contacts.getContacts({projection:{name:true,phones:true}});
+      CT=(r.contacts||[]).map(function(c){return{n:(c.name&&(c.name.display||((c.name.given||'')+' '+(c.name.family||'')).trim()))||'',t:(c.phones&&c.phones[0]&&c.phones[0].number)||''}}).filter(function(x){return x.t}).sort(function(x,y){return x.n.localeCompare(y.n)});
+      if(!CT.length)return say('No contacts with phone numbers found.');
+      showCP();return}
+    if(navigator.contacts&&navigator.contacts.select){var q=await navigator.contacts.select(['name','tel'],{multiple:false});if(q&&q[0])fillC(q[0].name&&q[0].name[0],q[0].tel&&q[0].tel[0]);return}
+    fileFallback();
+  }catch(e){if(!e||e.name!='AbortError')fileFallback()}
+}
+var CT=[];
+function parseVcf(t){t=t.replace(/\r/g,'').replace(/\n[ \t]/g,'');var out=[];t.split(/BEGIN:VCARD/i).slice(1).forEach(function(c){var nm='',nn='',tel='';c.split('\n').forEach(function(l){var u=l.toUpperCase(),v=l.slice(l.indexOf(':')+1).trim();if(!nm&&/^FN[;:]/.test(u))nm=v;if(!nn&&/^N[;:]/.test(u))nn=v.split(';').filter(Boolean).reverse().join(' ');if(!tel&&/^TEL[;:]/.test(u))tel=v});nm=nm||nn;if(nm||tel)out.push({n:nm,t:tel})});return out}
+function csvRows(t){var rows=[],r=[],f='',q=false;for(var i=0;i<t.length;i++){var ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=ch}else if(ch=='"')q=true;else if(ch==','){r.push(f);f=''}else if(ch=='\n'){r.push(f);rows.push(r);r=[];f=''}else if(ch!='\r')f+=ch}if(f||r.length){r.push(f);rows.push(r)}return rows}
+function parseCsv(t){var R=csvRows(t);if(R.length<2)return[];var H=R[0].map(function(x){return x.trim().toLowerCase()});var ni=H.findIndex(function(x){return x=='name'||x=='full name'||x=='display name'}),fi=H.indexOf('first name'),li=H.indexOf('last name'),ti=H.findIndex(function(x){return /phone.*value|mobile|^phone|^tel/.test(x)});return R.slice(1).map(function(r){var nm=ni>=0?r[ni]:((fi>=0?r[fi]||'':'')+' '+(li>=0?r[li]||'':'')).trim();return{n:(nm||'').trim(),t:ti>=0?(r[ti]||'').trim():''}}).filter(function(x){return x.n||x.t})}
+function loadContacts(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{CT=/\.csv$/i.test(f.name)?parseCsv(r.result):parseVcf(r.result)}catch(e){CT=[]}if(!CT.length)return say('No contacts found in this file.');$('cpick').innerHTML='<input id="cq" style="margin-top:8px" placeholder="Search '+CT.length+' contacts" oninput="listCT()" autocomplete="off"><div id="cl"></div>';listCT()};r.readAsText(f);inp.value=''}
+function listCT(){var q=$('cq').value.toLowerCase();$('cl').innerHTML=CT.filter(function(x){return (x.n+' '+x.t).toLowerCase().indexOf(q)>=0}).slice(0,30).map(function(x){return '<button class="btn alt" style="margin-top:6px;text-align:left" onclick="useCT('+CT.indexOf(x)+')">'+h(x.n||'(no name)')+' - '+h(x.t)+'</button>'}).join('')}
+function useCT(i){fillC(CT[i].n,CT[i].t);$('cpick').innerHTML=''}
+function cstat(){var P=window.Capacitor&&Capacitor.Plugins;if(P&&P.Contacts)return 'Phone contacts: ready.';if(window.self!==window.top)return 'Phone contacts are blocked because this app is open inside another page. Open the app link directly in Chrome, or use the contacts file.';if(navigator.contacts&&navigator.contacts.select)return 'Phone contacts: ready.';return 'Phone contacts are not available in this browser. Use the contacts file, or the installed Android app.'}
+function vM(){
+  var ML=db.c.filter(function(c){return c.kind=='m'});
+  var list=ML.map(function(c){return '<tr><td>'+h(c.name)+'</td><td>'+h(c.mobile)+' '+callL(c.mobile)+'</td><td>'+h(c.addr)+'</td><td><button class="x" onclick="editC('+c.id+')">✎</button><button class="x" onclick="delC('+c.id+')">×</button></td></tr>'}).join('');
+  return '<div class="card"><b>New merchant</b><label>Name</label><input id="n"><label>Mobile number</label><div style="position:relative"><input id="mo" type="tel" placeholder="Type number or tap 📇 to import" style="padding-right:48px"><button type="button" onclick="pickContact()" title="Import from contacts" style="position:absolute;right:4px;top:4px;height:34px;width:40px;border:0;background:transparent;font-size:22px;cursor:pointer">📇</button></div><input type="file" id="cf" accept=".vcf,.csv,text/vcard,text/csv,text/x-vcard" style="display:none" onchange="loadContacts(this)"><div id="cpick"></div><label>Address</label><input id="ad"><button class="btn" onclick="addC(\'m\')">Save merchant</button></div>'+
+  '<div class="card"><b>Merchants ('+ML.length+')</b><div class="tw"><table><tr><th>Name</th><th>Mobile</th><th>Address</th><th></th></tr>'+(list||'<tr><td class="mu">No merchants yet</td></tr>')+'</table></div></div><div class="mu" style="padding:4px 6px">Merchants appear in Issue, Received, Payment, Stable, Ledger and Search, under their own heading.</div>'+impCard()}
+function addC(k){var nm=$('n').value.trim();if(!nm)return say('Enter name');db.c.push({id:Date.now(),kind:k||(bk=='m'?'m':'c'),name:nm,mobile:$('mo').value.trim(),addr:$('ad').value.trim()});save();render()}
+async function delC(id){
+  var c=db.c.filter(function(x){return x.id==id})[0];if(!c)return;
+  if(!await askYes('Delete '+c.name+' and ALL their entries? This cannot be undone.'))return;
+  L.did=id;L.dname=c.name;L.dc=c;showLock('dpin');
+}
+function doDelC(id){db.c=db.c.filter(function(c){return c.id!=id});db.e=db.e.filter(function(e){return e.cid!=id});save();render()}
+async function dpk(p){
+  var useM=L.dc&&L.dc.kind=='m'&&getMPin();
+  var ok=useM?(await hp('m|'+p)==getMPin()):(await hp(p)==getPin());
+  if(ok){L.fails=0;$('lock').style.display='none';doDelC(L.did)}
+  else{L.fails++;L.err='Wrong PIN';if(L.fails>=5){L.until=Date.now()+30000;L.fails=0;L.err='Too many tries. Wait 30 seconds.'}}
+}
+function vI(){return '<div class="card"><b>Issue items</b><label>'+(bk=='m'?'Merchant':'Customer')+'</label><select id="cs" onchange="sel=this.value">'+copts()+'</select>'+dateField('issue')+'<label>Receipt No</label><input id="rno" placeholder="Receipt No." value="'+rv('issue')+'"><label>Particular (item)</label><input id="it" oninput="autoCat(this)">'+catSel('cat',cur.t=='issue'?cur.cat:'')+'<label>Quantity</label><input id="q" type="number" step="any"><button class="btn" onclick="addE(\'issue\')">Save issue</button></div>'+rpanel('issue')+hist('issue')}
+function vR(){return '<div class="card"><b>Received / Return items</b><label>Type</label><select id="mt" onchange="rmode()"><option value="recv">Received</option><option value="ret">Return (negative)</option></select><label>'+(bk=='m'?'Merchant':'Customer')+'</label><select id="cs" onchange="sel=this.value">'+copts()+'</select>'+dateField('recv')+'<label>Receipt No</label><input id="rno" placeholder="Receipt No." value="'+rv('recv')+'"><label>Particular (item)</label><input id="it" oninput="autoCat(this)">'+catSel('cat',cur.t=='recv'?cur.cat:'')+'<div class="row"><div><label>Quantity</label><input id="q" type="number" step="any" oninput="rq()"></div><div><label>Rate</label><input id="ra" type="number" step="any" oninput="tt()"></div></div><label>Total amount</label><input id="am" type="number" step="any"><button class="btn" onclick="addE($(\'mt\').value)">Save</button></div>'+rpanel('recv')+hist('recv')}
+function isRet(){var x=$('mt');return !!x&&x.value=='ret'}
+function rq(){var q=$('q'),v=n(q.value);if(isRet()&&v>0)q.value=-v;tt()}
+function rmode(){var q=$('q'),v=n(q.value);if(v)q.value=isRet()?-Math.abs(v):Math.abs(v);$('am').readOnly=isRet();tt()}
+function vX(){return '<div class="card"><b>Return items</b><div class="mu">Items sent back. The total is deducted, so it is shown as a negative amount.</div><label>'+(bk=='m'?'Merchant':'Customer')+'</label><select id="cs" onchange="sel=this.value">'+copts()+'</select>'+dateField('recv')+'<label>Receipt No</label><input id="rno" placeholder="Receipt No." value="'+rv('recv')+'"><label>Particular (item)</label><input id="it" oninput="autoCat(this)">'+catSel('cat',cur.t=='recv'?cur.cat:'')+'<div class="row"><div><label>Quantity</label><input id="q" type="number" step="any" oninput="trt()"></div><div><label>Rate</label><input id="ra" type="number" step="any" oninput="trt()"></div></div><label>Total (negative)</label><input id="am" readonly><button class="btn" onclick="addE(\'ret\')">Save return</button></div>'+rpanel('recv')+hist('ret')}
+function trt(){$('am').value=-(Math.round(n($('q').value)*n($('ra').value)*100)/100)||''}
+function vP(){return '<div class="card"><b>Payment (amount paid)</b><label>'+(bk=='m'?'Merchant':'Customer')+'</label><select id="cs" onchange="sel=this.value">'+copts()+'</select>'+dateField('pay')+'<label>Receipt No (optional)</label><input id="rno" placeholder="Receipt No." value="'+rv('pay')+'"><label>Amount paid</label><input id="am" type="number" step="any"><label>Payment mode</label><select id="pm" onchange="$(\'cn\').style.display=this.value==\'Cheque\'?\'block\':\'none\'"><option>Cash</option><option>Cheque</option></select><div id="cn" style="display:none"><label>Cheque number</label><input id="ck"></div><button class="btn" onclick="addE(\'pay\')">Save payment</button></div>'+rpanel('pay')+hist('pay')}
+function callL(t){t=String(t||'').replace(/[^\d+]/g,'');return t?'<button type="button" onclick="event.stopPropagation();callNum(\''+t+'\')" style="padding:4px 10px;border:0;border-radius:14px;background:var(--ok);color:#fff;font:600 13px inherit;cursor:pointer">📞 Call</button>':''}
+async function callNum(t){
+  var u='tel:'+t;
+  try{
+    var P=window.Capacitor&&Capacitor.Plugins;
+    if(P&&P.AppLauncher&&P.AppLauncher.openUrl){await P.AppLauncher.openUrl({url:u});return}
+    if(P&&P.App&&P.App.openUrl){await P.App.openUrl({url:u});return}
+  }catch(e){}
+  var framed=false;try{framed=window.self!==window.top}catch(e){framed=true}
+  if(!framed){window.location.href=u;return}
+  try{window.top.location.href=u;return}catch(e){}
+  try{var w=window.open(u,'_top');if(w)return}catch(e){}
+  var ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
+  say('Calling is blocked because this app is open inside another page.\n\nNumber: '+t+(ok?'\n(copied - paste it in your phone dialer)':'')+'\n\nOpen the app link directly in Chrome to use the Call button.')
+}
+function pmode(e){return (e.mode||'Cash')+(e.chq?' #'+e.chq:'')}
+var fq='',ft='';
+function vF(){return '<div class="card"><b>Search item — '+ylab()+' book</b><label>Item name or customer</label><input id="sq2" value="'+h(fq)+'" placeholder="Type to search" oninput="srch()" autocomplete="off"><label>Type</label><select id="st" onchange="srch()">'+[['','All'],['issue','Issued'],['recv','Received'],['ret','Return'],['stable','Stable']].map(function(o){return '<option value="'+o[0]+'"'+(ft==o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></div><div id="sres"></div>'}
+function srch(){
+  fq=$('sq2').value;ft=$('st').value;var k=fq.trim().toLowerCase(),o=$('sres');
+  if(!k){o.innerHTML='<div class="mu" style="padding:6px">Type an item name or customer name.</div>';return}
+  var R=db.e.filter(function(e){return iy(e)&&inb(e.cid)&&e.type!='pay'&&(!ft||e.type==ft)&&(e.item.toLowerCase().indexOf(k)>=0||cname(e.cid).toLowerCase().indexOf(k)>=0)}).sort(function(x,y){return x.date<y.date?1:x.date>y.date?-1:y.id-x.id});
+  var T={issue:'Issued',recv:'Received',stable:'Stable',ret:'Return'},qt={issue:0,recv:0,stable:0,ret:0},am={recv:0,stable:0,ret:0};
+  var rows=R.map(function(e){qt[e.type]+=e.qty;if(e.type!='issue')am[e.type=='ret'?'recv':e.type]+=e.amt;return '<tr'+(e.type=='issue'?' class="red"':e.type=='stable'?' class="blu"':e.type=='ret'?' class="or"':'')+' onclick="editE('+e.id+')" style="cursor:pointer"><td>'+e.date+'</td><td>'+h(cname(e.cid))+'</td><td>'+T[e.type]+'</td><td>'+h(e.item)+'</td><td class="r">'+m(e.type=='ret'?-e.qty:e.qty)+'</td><td class="r">'+(e.rate?m(e.rate):'')+'</td><td class="r">'+(e.type=='issue'?'':m(e.amt))+'</td></tr>'}).join('');
+  o.innerHTML='<div class="card"><div class="tot"><div><span>Issued qty</span><b class="red">'+m(qt.issue)+'</b></div><div><span>Received qty</span><b>'+m(qt.recv)+'</b></div><div><span>Stable qty</span><b class="blu">'+m(qt.stable)+'</b></div><div><span>Return qty</span><b class="or">'+m(qt.ret)+'</b></div></div><div class="tot" style="margin-top:8px"><div><span>Received amt</span><b>'+m(am.recv)+'</b></div><div><span>Paid amt</span><b class="blu">'+m(am.stable)+'</b></div></div></div><div class="card"><b>'+R.length+' result(s)</b><div class="tw"><table><tr><th>Date</th><th>Customer</th><th>Type</th><th>Item</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th></tr>'+(rows||'<tr><td class="mu">No match</td></tr>')+'</table></div></div>';
+}
+var yr=(function(){try{return localStorage.getItem('msk_yr')}catch(e){return null}})()||String(new Date().getFullYear());
+function ye(e){return String(e.date||'').slice(0,4)}
+function iy(e){return yr=='ALL'||ye(e)==yr}
+function py(e){return yr!='ALL'&&ye(e)<yr}
+function uy(e){return yr=='ALL'||ye(e)<=yr}
+function ylab(){return yr=='ALL'?'All years':yr}
+function ye2(){return db.e.filter(function(e){return iy(e)&&inb(e.cid)})}
+function dd(){var t=today();return yr=='ALL'||t.slice(0,4)==yr?t:yr+t.slice(4)}
+function years(){var o={};o[String(new Date().getFullYear())]=1;if(yr!='ALL')o[yr]=1;(db.yrs||[]).forEach(function(y){o[y]=1});db.e.forEach(function(e){o[ye(e)]=1});return Object.keys(o).sort().reverse()}
+function setYr(v){yr=v;try{localStorage.setItem('msk_yr',v)}catch(e){}rdate='';render()}
+async function addYr(){var v=await askText('Enter the new year, e.g. 2027');if(!v)return;v=v.trim();if(!/^\d{4}$/.test(v))return say('Enter a 4-digit year');if(!db.yrs)db.yrs=[];if(db.yrs.indexOf(v)<0)db.yrs.push(v);save();setYr(v)}
+function bfwd(cid){return sums(db.e.filter(function(e){return e.cid==cid&&py(e)})).fz}
+var bk='c';
+function inb(cid){var c=db.c.filter(function(x){return x.id==cid})[0];return !!c&&((c.kind=='m')==(bk=='m'))}
+function getMPin(){try{return localStorage.getItem('msk_mpin')}catch(e){return null}}
+function openMerch(){showLock(getMPin()?'munlock':'mset')}
+function backCust(){bk='c';sel='';rdate='';tab='h';render()}
+function enterM(){bk='m';sel='';rdate='';$('lock').style.display='none';tab='h';render()}
+async function mpk(p){
+  if(L.mode=='munlock'||L.mode=='mverify'){
+    if(await hp('m|'+p)==getMPin()){L.fails=0;if(L.mode=='munlock'){enterM()}else{L.mode='mset';L.cancel=true;L.err=''}}
+    else{L.fails++;L.err='Wrong PIN';if(L.fails>=5){L.until=Date.now()+30000;L.fails=0;L.err='Too many tries. Wait 30 seconds.'}}
+  }else if(L.mode=='mset'){
+    if(await hp(p)==getPin()){L.err='Choose a different PIN from the app PIN.'}else{L.first=p;L.mode='mconfirm';L.err=''}
+  }else if(L.mode=='mconfirm'){
+    if(p==L.first){try{localStorage.setItem('msk_mpin',await hp('m|'+p))}catch(e){}enterM()}else{L.mode='mset';L.err='PINs did not match. Try again.'}
+  }
+}
+function sd(d){return d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(2,4)}
+var ED=null;
+function dlg(msg,mode,val){return new Promise(function(res){var d=$('dlg');d.innerHTML='<div class="dbox"><div style="white-space:pre-wrap">'+h(msg)+'</div>'+(mode=='t'?'<input id="dlgi" style="margin-top:10px" value="'+h(val||'')+'">':'')+'<div class="row" style="margin-top:14px">'+(mode=='a'?'':'<button class="btn alt" id="dlgc" style="margin-top:0">Cancel</button>')+'<button class="btn" id="dlgo" style="margin-top:0">OK</button></div></div>';d.style.display='flex';var done=function(v){d.style.display='none';d.innerHTML='';res(v)};$('dlgo').onclick=function(){done(mode=='t'?$('dlgi').value:true)};var c=$('dlgc');if(c)c.onclick=function(){done(mode=='t'?null:false)};if(mode=='t'){var i=$('dlgi');i.focus();if(val)i.select()}})}
+function say(m){return dlg(m,'a')}
+function askYes(m){return dlg(m,'c')}
+function askText(m,v){return dlg(m,'t',v)}
+
+function closeEd(){var d=$('ed');if(d){d.style.display='none';d.innerHTML=''}ED=null}
+function showEd(html){$('ed').innerHTML='<div class="sheet">'+html+'</div>';$('ed').style.display='flex'}
+function edt(){var e=db.e.filter(function(x){return x.id==ED})[0];if(!e||(e.type!='recv'&&e.type!='stable'&&e.type!='ret'))return;var q=n($('ed_q').value),r=n($('ed_ra').value);if(e.type=='ret')q=Math.abs(q);if(e.type=='stable')q=sr(q);$('ed_am').value=(e.type=='ret'?-1:1)*Math.round(q*r*100)/100||''}
+function editE(id){
+  var e=db.e.filter(function(x){return x.id==id})[0];if(!e)return;ED=id;
+  var t=e.type,T={issue:'Issued',recv:'Received',stable:'Stable',pay:'Payment',ret:'Return'}[t];
+  var co=db.c.filter(function(c){return (c.kind=='m')==(bk=='m')}).map(function(c){return '<option value="'+c.id+'"'+(c.id==e.cid?' selected':'')+'>'+h(c.name)+'</option>'}).join('');
+  var f='<b>Edit '+T+' entry</b><label>'+(bk=='m'?'Merchant':'Customer')+'</label><select id="ecs">'+co+'</select><label>Date</label><input type="date" id="ed_d" value="'+h(e.date)+'">';
+  if(t!='pay')f+='<label>Particular (item)</label><input id="ed_it" value="'+h(e.item)+'">'+(t=='issue'||t=='recv'||t=='ret'?catSel('ed_cat',catOf(e)):'')+(t=='issue'||t=='recv'||t=='ret'?'<label>Receipt No</label><input id="ed_rno" placeholder="Receipt No." value="'+h(e.rno||'')+'">':'')+'<label>Quantity</label><input id="ed_q" type="number" step="any" value="'+(e.type=='ret'?-e.qty:(e.rawq!=null?e.rawq:e.qty))+'" oninput="edt()">';
+  if(t=='recv'||t=='stable'||t=='ret')f+='<label>Rate</label><input id="ed_ra" type="number" step="any" value="'+(e.rate||0)+'" oninput="edt()"><label>Total amount</label><input id="ed_am" type="number" step="any" value="'+e.amt+'"'+(t=='stable'||t=='ret'?' readonly':'')+'>';
+  if(t=='pay')f+='<label>Receipt No (optional)</label><input id="ed_rno" placeholder="Receipt No." value="'+h(e.rno||'')+'"><label>Amount paid</label><input id="ed_am" type="number" step="any" value="'+e.amt+'"><label>Payment mode</label><select id="ed_pm" onchange="$(\'ed_cn\').style.display=this.value==\'Cheque\'?\'block\':\'none\'"><option'+((e.mode||'Cash')=='Cash'?' selected':'')+'>Cash</option><option'+(e.mode=='Cheque'?' selected':'')+'>Cheque</option></select><div id="ed_cn" style="display:'+(e.mode=='Cheque'?'block':'none')+'"><label>Cheque number</label><input id="ed_ck" value="'+h(e.chq||'')+'"></div>';
+  f+='<button class="btn" onclick="saveE()">Save changes</button><button class="btn alt" onclick="closeEd()">Cancel</button><button class="btn alt" style="color:var(--red);border-color:var(--red)" onclick="delEd()">Delete this entry</button>';
+  showEd(f);
+}
+function saveE(){
+  var e=db.e.filter(function(x){return x.id==ED})[0];if(!e)return;
+  var d=$('ed_d').value;if(!d)return say('Enter the date');
+  var u={date:d,cid:$('ecs').value};
+  if(e.type!='pay'){var it=$('ed_it').value.trim(),q=n($('ed_q').value);if(e.type=='ret')q=Math.abs(q);if(!it||!q)return say('Enter item and quantity');u.item=it;u.qty=q;if($('ed_rno'))u.rno=$('ed_rno').value.trim();if($('ed_cat'))u.cat=$('ed_cat').value}
+  if(e.type=='ret'){u.rate=n($('ed_ra').value);u.amt=-Math.round(u.qty*u.rate*100)/100;if(!u.amt)return say('Enter rate')}
+  if(e.type=='recv'){u.rate=n($('ed_ra').value);u.amt=n($('ed_am').value)||u.qty*u.rate}
+  if(e.type=='stable'){u.rawq=u.qty;u.qty=sr(u.qty);if(!u.qty)return say('Quantity rounds to 0');u.rate=n($('ed_ra').value);u.amt=Math.round(u.qty*u.rate*100)/100}
+  if(e.type=='pay'){u.amt=n($('ed_am').value);if(!u.amt)return say('Enter amount');u.mode=$('ed_pm').value;u.rno=$('ed_rno')?$('ed_rno').value.trim():'';u.chq=u.mode=='Cheque'?$('ed_ck').value.trim():'';if(u.mode=='Cheque'&&!u.chq)return say('Enter cheque number')}
+  Object.keys(u).forEach(function(k){e[k]=u[k]});
+  save();closeEd();if(!iy(e))say('Saved in the '+ye(e)+' ledger book, because of the date.');render();
+}
+async function delEd(){if(!await askYes('Delete this entry?'))return;db.e=db.e.filter(function(x){return x.id!=ED});save();closeEd();render()}
+function editC(id){
+  var c=db.c.filter(function(x){return x.id==id})[0];if(!c)return;ED=id;
+  showEd('<b>Edit '+(c.kind=='m'?'merchant':'customer')+'</b><label>Name</label><input id="ec_n" value="'+h(c.name)+'"><label>Mobile number</label><input id="ec_m" type="tel" value="'+h(c.mobile)+'"><label>Address</label><input id="ec_a" value="'+h(c.addr)+'"><button class="btn" onclick="saveC()">Save changes</button><button class="btn alt" onclick="closeEd()">Cancel</button>');
+}
+function saveC(){var c=db.c.filter(function(x){return x.id==ED})[0];if(!c)return;var nm=$('ec_n').value.trim();if(!nm)return say('Enter name');c.name=nm;c.mobile=$('ec_m').value.trim();c.addr=$('ec_a').value.trim();save();closeEd();render()}
+/* ===== Cloud backup (Firebase) =====
+   Paste your Firebase web app settings below, like:
+   var FB_CONFIG={apiKey:"...",authDomain:"...",projectId:"...",appId:"..."};
+   (See FIREBASE-SETUP.md.) Leave null to keep the app fully offline. */
+var FB_CONFIG=null;
+var fbAuth=null,fbDb=null,cu=null,cloudOn=false,cq=0,cmsg='';
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function cloudInit(){
+  try{
+    if(!FB_CONFIG||!window.firebase||fbAuth)return;
+    firebase.initializeApp(FB_CONFIG);fbAuth=firebase.auth();fbDb=firebase.firestore();
+    fbAuth.onAuthStateChanged(function(u){cu=u;if(u)cloudResolve();else cloudOn=false;if(tab=='c'&&$('lock').style.display!='flex'&&!ED)render()});
+  }catch(e){cmsg='Cloud setup error: '+(e&&e.message)}
+}
+window.addEventListener('load',cloudInit);
+function fbErr(e){var m={'auth/invalid-email':'That email address is not valid.','auth/missing-password':'Enter your password.','auth/weak-password':'Password must be at least 6 characters.','auth/email-already-in-use':'This email already has an account. Use Sign in.','auth/user-not-found':'No account with this email.','auth/wrong-password':'Wrong password.','auth/invalid-credential':'Wrong email or password.','auth/network-request-failed':'No internet connection.','auth/too-many-requests':'Too many tries. Please wait a while.','permission-denied':'The cloud refused access. Check the Firestore rules.'};return m[e&&(e.code||'')]||('Something went wrong: '+((e&&e.message)||e))}
+async function authGo(mode){
+  var em=$('ce').value.trim(),pw=$('cp').value;if(!em)return say('Enter your email.');
+  try{
+    if(mode=='in')await fbAuth.signInWithEmailAndPassword(em,pw);
+    else if(mode=='new')await fbAuth.createUserWithEmailAndPassword(em,pw);
+    else{await fbAuth.sendPasswordResetEmail(em);say('Password reset email sent. Check your inbox and spam folder.')}
+  }catch(e){say(fbErr(e))}
+}
+function applyCloud(cd){var o=JSON.parse(cd.data);if(!Array.isArray(o.c)||!Array.isArray(o.e))throw new Error('Cloud data is not valid');db=o;save();render()}
+async function cloudUp(force){
+  if(!cu||!fbDb)return;
+  if(!force&&!db.c.length&&!db.e.length)return;
+  var s=JSON.stringify(db);if(s.length>900000)throw new Error('Data is too large for one cloud copy.');
+  await fbDb.collection('users').doc(cu.uid).set({data:s,updated:Date.now()});
+  lsSet('msk_ls',String(Date.now()));
+}
+function cloudQueue(){if(!cloudOn||!cu)return;clearTimeout(cq);cq=setTimeout(function(){cloudUp().catch(function(e){cmsg=fbErr(e)})},4000)}
+async function cloudResolve(){
+  try{
+    if(lsGet('msk_cu')==cu.uid){cloudOn=true;return}
+    var snap=await fbDb.collection('users').doc(cu.uid).get(),empty=!db.c.length&&!db.e.length;
+    if(snap.exists){
+      var cd=snap.data(),when=cd.updated?new Date(cd.updated).toLocaleString():'earlier';
+      if(empty||await askYes('Your cloud data (saved '+when+') was found. Replace this phone\'s data with it?')){applyCloud(cd);say('Your data was restored from the cloud.')}
+      else if(await askYes('Overwrite the cloud copy with this phone\'s data instead?')){await cloudUp(true)}
+      else return;
+    }else if(!empty){await cloudUp(true)}
+    lsSet('msk_cu',cu.uid);cloudOn=true;if(tab=='c'&&$('lock').style.display!='flex'&&!ED)render();
+  }catch(e){cmsg=fbErr(e);say(cmsg)}
+}
+async function cloudSaveNow(){
+  if(!db.c.length&&!db.e.length)return say('There is nothing to save yet.');
+  try{await cloudUp(true);say('Saved to the cloud.');render()}catch(e){say(fbErr(e))}
+}
+async function cloudRestoreNow(){
+  try{
+    var snap=await fbDb.collection('users').doc(cu.uid).get();
+    if(!snap.exists)return say('There is no cloud copy yet.');
+    var cd=snap.data(),when=cd.updated?new Date(cd.updated).toLocaleString():'earlier';
+    if(!await askYes('Replace this phone\'s data with the cloud copy saved '+when+'?'))return;
+    applyCloud(cd);say('Restored from the cloud.');
+  }catch(e){say(fbErr(e))}
+}
+async function cloudOut(){try{await fbAuth.signOut()}catch(e){}try{localStorage.removeItem('msk_cu')}catch(e){}cloudOn=false;render()}
+function cloudCard(){
+  var t='<div class="card"><b>Cloud backup (email)</b>';
+  if(!FB_CONFIG)return t+'<div class="mu">Not set up yet. Add your Firebase settings to the app file first (see FIREBASE-SETUP.md).</div></div>';
+  if(!window.firebase||!fbAuth)return t+'<div class="mu">'+h(cmsg||'Needs an internet connection to start. Reopen the app when you are online.')+'</div></div>';
+  if(!cu)return t+'<div class="mu">Sign in with your email. If you ever reinstall the app, sign in again to get your data back.</div><label>Email</label><input id="ce" type="email" autocomplete="username"><label>Password</label><input id="cp" type="password" autocomplete="current-password"><button class="btn" onclick="authGo(\'in\')">Sign in</button><button class="btn alt" onclick="authGo(\'new\')">Create account</button><button class="btn alt" onclick="authGo(\'reset\')">Forgot password</button></div>';
+  var ls=lsGet('msk_ls');
+  return t+'<div class="mu">Signed in as '+h(cu.email)+'</div><div class="mu">'+(ls?'Last saved to cloud: '+new Date(+ls).toLocaleString():'Not saved to the cloud yet')+(cmsg?' - '+h(cmsg):'')+'</div><button class="btn" onclick="cloudSaveNow()">Save to cloud now</button><button class="btn alt" onclick="cloudRestoreNow()">Restore from cloud</button><button class="btn alt" onclick="cloudOut()">Sign out</button></div>';
+}
+function vH(){var ic={c:'👤',m:'🏪',i:'📤',r:'📥',x:'↩️',p:'💵',s:'🏷️',l:'📒',t:'📊',f:'🔍',g:'⚙️'};return (bk=='m'?'<div class="card" style="margin-top:12px;border-color:var(--ac)"><b>🔒 Merchant book</b><div class="mu">Only merchants are shown here. Customers are hidden.</div></div>':'')+'<div class="card" style="margin-top:12px"><b>Ledger book (year)</b><div class="row"><select onchange="setYr(this.value)"><option value="ALL"'+(yr=='ALL'?' selected':'')+'>All years</option>'+years().map(function(y){return '<option'+(y==yr?' selected':'')+'>'+y+'</option>'}).join('')+'</select><button class="btn alt" style="margin-top:0" onclick="addYr()">+ New year</button></div><div class="mu" style="margin-top:8px">Each year has its own ledger. The closing balance carries forward to the next year.</div></div><div class="grid">'+tabs.slice(1).map(function(t){return '<button class="tile" onclick="go(\''+t[0]+'\')"><span>'+ic[t[0]]+'</span>'+t[1]+'</button>'}).join('')+(bk=='m'?'<button class="tile" onclick="backCust()"><span>👥</span>Back to Customers</button>':'<button class="tile" onclick="openMerch()"><span>🔒</span>Merchants</button>')+'</div><div class="row" style="margin-top:14px"><button class="btn alt" onclick="showLock(\''+(bk=='m'?'mverify':'verify')+'\')">'+(bk=='m'?'Change merchant PIN':'Change PIN')+'</button><button class="btn" onclick="showLock()">Lock now</button></div>'}
+var L={mode:'',buf:'',first:'',cancel:false,fails:0,until:0,err:''};
+function getPin(){try{return localStorage.getItem('msk_pin')}catch(e){return null}}
+async function hp(p){try{var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('msk|'+p));return Array.from(new Uint8Array(b)).map(function(x){return ('0'+x.toString(16)).slice(-2)}).join('')}catch(e){var x=5381;for(var i=0;i<p.length;i++)x=((x<<5)+x+p.charCodeAt(i))|0;return 'w'+x}}
+function showLock(mode){closeEd();if(!mode||mode=='unlock'){bk='c';sel='';rdate=''}L.mode=mode||(getPin()?'unlock':'set');L.buf='';L.first='';L.cancel=!!mode;L.err='';$('lock').style.display='flex';drawLock()}
+function hw(w){return hp('rec|'+String(w).trim().toLowerCase())}
+function getRec(){try{return localStorage.getItem('msk_rec')}catch(e){return null}}
+function drawLock(){
+  var T={munlock:'Enter merchant PIN',mset:'Create a merchant PIN',mconfirm:'Confirm merchant PIN',mverify:'Enter current merchant PIN',unlock:'Enter PIN',verify:'Enter current PIN',set:'Create a 4-digit PIN',confirm:'Confirm new PIN'};
+  var hd='<h1>Mir Shawals Kashmir</h1>';
+  if(L.mode=='forgot'||L.mode=='mforgot'||L.mode=='recov'){
+    var f=L.mode!='recov';
+    $('lock').innerHTML=hd+'<b>'+(f?(L.mode=='mforgot'?'Forgot merchant PIN':'Forgot PIN'):'Create a recovery word')+'</b><div class="mu" style="max-width:280px;text-align:center">'+(f?'Enter your recovery word to set a new PIN.':'If you forget your PIN, this word lets you set a new one. Remember it and keep it private.')+'</div><input id="rw" style="max-width:260px" placeholder="Recovery word" autocomplete="off"><div class="err">'+L.err+'</div><button class="btn" style="width:220px" onclick="recGo()">'+(f?'Reset PIN':'Save')+'</button>'+(f?'<button class="btn alt" style="width:220px" onclick="showLock(\''+(L.mode=='mforgot'?'munlock':'')+'\')">Back</button>'+(L.mode=='forgot'?'<button class="btn alt" style="width:220px;color:var(--red);border-color:var(--red)" onclick="wipe()">Erase all data and reset</button>':'')+'':(L.cancel?'<button class="btn alt" style="width:220px" onclick="$(\'lock\').style.display=\'none\'">Later</button>':''));
+    return}
+  var d='';for(var i=0;i<4;i++)d+='<div class="dot'+(i<L.buf.length?' f':'')+'"></div>';
+  var k='';[1,2,3,4,5,6,7,8,9,'',0,'\u232b'].forEach(function(x){k+=x===''?'<span></span>':'<button onclick="pk(\''+x+'\')">'+x+'</button>'});
+  $('lock').innerHTML=hd+'<b>'+(L.mode=='dpin'?'Enter PIN to delete '+h(L.dname):T[L.mode])+'</b><div class="dots">'+d+'</div><div class="err">'+L.err+'</div><div class="pad">'+k+'</div>'+(L.cancel?'<button class="btn alt" style="width:200px" onclick="$(\'lock\').style.display=\'none\'">Cancel</button>':'')+(L.mode=='unlock'?'<button class="btn alt" style="width:200px" onclick="showLock(\'forgot\')">Forgot PIN?</button>':'')+(L.mode=='munlock'?'<button class="btn alt" style="width:200px" onclick="showLock(\'mforgot\')">Forgot merchant PIN?</button>':'');
+}
+async function recGo(){
+  var w=$('rw').value.trim();
+  if(w.length<3){L.err='Use at least 3 characters';return drawLock()}
+  if(L.mode=='recov'){try{localStorage.setItem('msk_rec',await hw(w))}catch(e){}$('lock').style.display='none';tab='h';render();return}
+  if(!getRec()){L.err='No recovery word was set. You can only erase all data.';return drawLock()}
+  if(await hw(w)==getRec()){L.mode=(L.mode=='mforgot'?'mset':'set');L.cancel=false;L.err='';L.buf='';drawLock()}
+  else{L.err='Wrong recovery word';drawLock()}
+}
+async function wipe(){
+  if(!await askYes('This deletes ALL customers and entries on this device. Continue?'))return;
+  if(!await askYes('Are you sure? This cannot be undone unless you have a backup file.'))return;
+  try{localStorage.removeItem('msk');localStorage.removeItem('msk_pin');localStorage.removeItem('msk_rec');localStorage.removeItem('msk_mpin');localStorage.removeItem('msk_cu');cloudOn=false}catch(e){}
+  db={c:[],e:[]};showLock();
+}
+async function pk(x){
+  if(Date.now()<L.until){L.err='Too many tries. Please wait.';return drawLock()}
+  if(x=='\u232b')L.buf=L.buf.slice(0,-1);else if(L.buf.length<4)L.buf+=x;
+  L.err='';drawLock();if(L.buf.length<4)return;
+  var p=L.buf;L.buf='';if(L.mode=='dpin'){await dpk(p);drawLock();return}if(L.mode[0]=='m'){await mpk(p);drawLock();return}
+  if(L.mode=='unlock'||L.mode=='verify'){
+    if(await hp(p)==getPin()){L.fails=0;
+      if(L.mode=='unlock'){if(!getRec()){showLock('recov');return}$('lock').style.display='none';tab='h';render()}
+      else{L.mode='set';L.cancel=true}}
+    else{L.fails++;L.err='Wrong PIN';if(L.fails>=5){L.until=Date.now()+30000;L.fails=0;L.err='Too many tries. Wait 30 seconds.'}}
+  }else if(L.mode=='set'){L.first=p;L.mode='confirm'}
+  else if(L.mode=='confirm'){
+    if(p==L.first){try{localStorage.setItem('msk_pin',await hp(p))}catch(e){}
+      if(!getRec()){L.mode='recov';L.cancel=false;L.err=''}else{$('lock').style.display='none';tab='h';render()}}
+    else{L.mode='set';L.err='PINs did not match. Try again.'}}
+  drawLock();
+}
+var hid=0;document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>60000&&getPin()&&$('lock').style.display!='flex')showLock()});
+function sr(x){x=n(x);var f=x-Math.floor(x);return f>=0.4999?Math.ceil(x):Math.round(x*100)/100}
+function vS(){return '<div class="card"><b>Stable</b><label>'+(bk=='m'?'Merchant':'Customer')+'</label><select id="cs" onchange="sel=this.value">'+copts()+'</select>'+dateField()+'<label>Particular (item)</label><input id="it"><div class="row"><div><label>Quantity</label><input id="q" type="number" step="any" oninput="ts()"></div><div><label>Rate</label><input id="ra" type="number" step="any" oninput="ts()"></div></div><div class="mu" id="sq">Counted quantity: 0</div><label>Total amount</label><input id="am" readonly><button class="btn" onclick="addE(\'stable\')">Save stable</button></div>'+hist('stable')}
+function ts(){var q=sr($('q').value);$('sq').textContent='Counted quantity: '+q;$('am').value=Math.round(q*n($('ra').value)*100)/100||''}
+function tt(){var r=isRet(),v=Math.round(Math.abs(n($('q').value))*n($('ra').value)*100)/100;$('am').value=v?(r?-v:v):''}
+function addE(t){
+  var cid=$('cs').value;if(!cid)return say('Select customer');
+  var e={id:Date.now(),cid:cid,type:t,date:$('d').value||today()};
+  if(t!='pay'){e.item=$('it').value.trim();if($('rno'))e.rno=$('rno').value.trim();e.qty=n($('q').value);if(t=='ret')e.qty=Math.abs(e.qty);if(!e.item||!e.qty)return say('Enter item and quantity')}
+  if(t=='recv'){e.rate=n($('ra').value);e.amt=n($('am').value)||e.qty*e.rate}
+  if(t=='stable'){e.rawq=e.qty;e.qty=sr(e.qty);if(!e.qty)return say('Quantity rounds to 0');e.rate=n($('ra').value);e.amt=Math.round(e.qty*e.rate*100)/100}
+  if(t=='ret'){e.rate=n($('ra').value);e.amt=-Math.abs(Math.round(e.qty*e.rate*100)/100);if(!e.amt)return say('Enter rate')}
+  if(t=='pay'){e.amt=n($('am').value);if(!e.amt)return say('Enter amount');e.mode=$('pm').value;e.chq=$('ck').value.trim();e.rno=$('rno')?$('rno').value.trim():'';if(e.mode=='Cheque'&&!e.chq)return say('Enter cheque number')}
+  if(t!='pay'&&t!='stable'&&$('cat')&&$('cat').value)e.cat=$('cat').value;
+  sel=cid;db.e.push(e);save();if(!iy(e))say('Saved in the '+ye(e)+' ledger book, because of the date.');
+  if(t!='stable')cur={t:grp(t),cid:cid,d:e.date,rno:e.rno||'',cat:''};
+  render();setTimeout(function(){var i=$('it')||$('am'),a=document.activeElement;if(i&&(!a||a===document.body))i.focus()},60)}
+async function delE(id){if(!await askYes('Delete this entry?'))return;db.e=db.e.filter(function(e){return e.id!=id});save();render()}
+function hist(t){
+  var all=db.e.filter(function(e){return (e.type==t||(t=='recv'&&e.type=='ret'))&&iy(e)&&inb(e.cid)}).sort(function(a,b){return b.id-a.id}),l=all.slice(0,15);
+  var qt='';
+  if(t=='issue'){var iq=0;all.forEach(function(e){iq+=e.qty});qt='<div class="tot" style="margin-bottom:10px"><div><span>Total issued qty ('+ylab()+')</span><b class="red">'+m(iq)+'</b></div></div>'}
+  if(t=='recv'){var rq2=0,tq2=0;all.forEach(function(e){if(e.type=='ret')tq2+=e.qty;else rq2+=e.qty});qt='<div class="tot" style="margin-bottom:10px"><div><span>Received qty</span><b>'+m(rq2)+'</b></div><div><span>Return qty</span><b class="or">'+m(tq2)+'</b></div><div><span>Net qty ('+ylab()+')</span><b>'+m(rq2-tq2)+'</b></div></div>'}
+  var rows=l.map(function(e){return '<tr class="'+(t=='issue'?'red':t=='pay'?'grn':t=='stable'?'blu':e.type=='ret'?'or':'')+'" onclick="editE('+e.id+')" style="cursor:pointer"><td>'+e.date+'</td><td>'+h(cname(e.cid))+'</td>'+(t=='pay'?'<td>'+h(pmode(e))+'</td>':'<td>'+h(e.rno||'')+'</td><td>'+h(e.item)+'</td><td class="r">'+m(e.type=='ret'?-e.qty:e.qty)+'</td>')+(t=='issue'?'':'<td class="r">'+m(e.amt)+'</td>')+'<td><button class="x" onclick="event.stopPropagation();delE('+e.id+')">×</button></td></tr>'}).join('');
+  var hd=(t=='issue'||t=='recv')?'<tr><th>Date</th><th>'+(bk=='m'?'Merchant':'Customer')+'</th><th>Receipt No</th><th>Item</th><th class="r">Qty</th>'+(t=='issue'?'':'<th class="r">Amount</th>')+'<th></th></tr>':'';
+  return '<div class="card"><b>Recent entries</b>'+qt+'<div class="tw"><table>'+(rows?hd+rows:'<tr><td class="mu">Nothing yet</td></tr>')+'</table></div></div>'}
+function sums(es){var r={iss:0,rec:0,pay:0,stb:0,rcq:0,rtq:0,ret:0};es.forEach(function(e){if(e.type=='issue')r.iss+=e.qty;if(e.type=='recv'){r.rec+=e.amt;r.rcq+=e.qty}if(e.type=='ret'){r.rec+=e.amt;r.rtq+=e.qty}if(e.type=='pay')r.pay+=e.amt;if(e.type=='stable')r.pay+=e.amt});r.tpay=r.pay+r.stb;r.fz=r.rec+r.ret-r.tpay;r.bal=r.rcq-r.iss-r.rtq;return r}
+function setLf(k){lf=(lf==k?'':k);render()}
+function vL(){
+  var o='<div class="card"><label>'+(bk=='m'?'Merchant':'Customer')+'</label><select onchange="sel=this.value;lf=\'\';tp=\'\';render()">'+copts()+'</select></div>';
+  if(!sel)return o;
+  var c=db.c.filter(function(c){return c.id==sel})[0];if(!c)return o;
+  var es=db.e.filter(function(e){return e.cid==sel&&iy(e)}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:a.id-b.id});
+  var s=sums(es),bf=bfwd(sel);
+  var LFT={issue:['issue'],recv:['recv','ret'],pay:['pay','stable']};
+  var fl=(lf&&lf!='all')?es.filter(function(e){return LFT[lf].indexOf(e.type)>=0}):es,sf=sums(fl);
+  var rows=fl.map(function(e){return '<tr class="'+(e.type=='issue'?'red':e.type=='pay'?'grn':e.type=='stable'?'blu':e.type=='ret'?'or':'')+'" onclick="editE('+e.id+')" style="cursor:pointer"><td>'+sd(e.date)+'</td><td>'+(e.type=='issue'?'Issued':e.type=='stable'?'Stable':e.type=='recv'?'Received':e.type=='ret'?'Return':'Paid')+'</td><td>'+h(e.rno||'')+'</td><td>'+h(e.type=='pay'?pmode(e):(e.item||''))+'</td><td class="r">'+(e.qty?m(e.type=='ret'?-e.qty:e.qty):'')+'</td><td class="r">'+(e.rate?m(e.rate):'')+'</td><td class="r">'+((e.type=='recv'||e.type=='ret')?m(e.amt):'')+'</td><td class="r">'+((e.type=='pay'||e.type=='stable')?m(e.amt):'')+'</td></tr>'}).join('');
+  var dates=[];es.forEach(function(e){if(dates.indexOf(e.date)<0)dates.push(e.date)});
+  if(!rdate||(rdate!='ALL'&&dates.indexOf(rdate)<0))rdate=dates[dates.length-1]||'';
+  return o+'<div class="card"><b>'+h(c.name)+'</b> <span class="mu">('+(c.kind=='m'?'Merchant · ':'')+ylab()+' book)</span><div class="mu">'+h(c.mobile)+' '+callL(c.mobile)+(c.addr?' · '+h(c.addr):'')+'</div></div>'+
+  '<div class="card"><div class="tot"><div><span>Received</span><b>'+m(s.rec)+'</b></div><div><span>Paid (+ Stable)</span><b class="grn">'+m(s.tpay)+'</b></div><div><span>Fazil</span><b class="'+(s.fz>0?'':'ok')+'">'+m(s.fz)+'</b></div></div><div class="tot" style="margin-top:8px"><div><span>Brought forward</span><b>'+m(bf)+'</b></div><div><span>Closing balance</span><b>'+m(bf+s.fz)+'</b></div></div><div class="tot" style="margin-top:8px"><div><span>Issued qty</span><b class="red">'+m(s.iss)+'</b></div><div><span>Received qty</span><b>'+m(s.rcq)+'</b></div><div><span>Return qty</span><b class="or">'+m(s.rtq)+'</b></div><div><span>Balance qty</span><b>'+m(sums(db.e.filter(function(e){return e.cid==sel&&py(e)})).bal+s.bal)+'</b></div></div></div>'+
+  '<div class="card"><div class="row" style="margin-bottom:10px">'+[['all','📒 All'],['issue','📤 Issue'],['recv','📥 Received'],['pay','💵 Paid']].map(function(b){return '<button class="btn'+(lf==b[0]?'':' alt')+'" style="margin-top:0" onclick="setLf(\''+b[0]+'\')">'+b[1]+'</button>'}).join('')+'</div>'+(lf?'<div class="mu" style="margin-bottom:8px">'+(lf=='all'?'Showing all entries.':'Showing only '+({issue:'Issue',recv:'Received (Received / Return)',pay:'Paid (Payment / Stable)'})[lf]+' entries.')+' Tap the same button again to hide.</div>':'')+(lf?'<div class="tw"><table class="lg"><tr><th>Date</th><th>Type</th><th>Receipt No</th><th>Item</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Recd</th><th class="r">Paid</th></tr>'+(rows?rows+'<tr>'+(lf=='issue'||lf=='recv'?'<th colspan="4">Total qty</th><th class="r'+(lf=='issue'?' red':'')+'">'+m(lf=='issue'?sf.iss:sf.rcq-sf.rtq)+'</th><th></th>':'<th colspan="6">Total</th>')+'<th class="r">'+m(sf.rec)+'</th><th class="r grn">'+m(sf.pay)+'</th></tr><tr><th colspan="7">Balance</th><th class="r">'+m(s.rec-s.pay)+'</th></tr>':'<tr><td class="mu">No entries</td></tr>')+'</table></div>':'<div class="mu">Tap All, Issue, Received or Paid to see entries.</div>')+'</div>'+(lf?'<div class="mu" style="padding:0 6px 8px">Tap any row to edit or delete it.</div>':'')+tbar()+csum(es,sel)+
+  (tp=='rc'&&dates.length?'<div class="card noprint"><b>Receipt</b><label>Date</label><select onchange="rdate=this.value;render()">'+'<option value="ALL"'+(rdate=='ALL'?' selected':'')+'>All dates</option>'+dates.map(function(d){var x=es.filter(function(e){return e.date==d});var ni=x.filter(function(e){return e.type=='issue'}).length;return '<option value="'+d+'"'+(d==rdate?' selected':'')+'>'+d+' ('+ni+' issued, '+(x.length-ni)+' other)</option>'}).join('')+'</select><button class="btn alt" onclick="window.print()">Print receipt</button><button class="btn" onclick="saveReceipt()">Save receipt file (open &amp; print)</button><button class="btn alt" onclick="shareReceipt()">Share receipt as text</button></div>'+receipt(c,es):'')}
+async function saveFile(name,data,mime){
+  try{if(window.claude&&claude.use){var d=await claude.use('downloads');if(d){await d.save({filename:name,data:data});return true}}}catch(e){if(e&&e.code=='declined')return false}
+  try{var C=window.Capacitor,P=C&&C.Plugins;if(P&&P.Filesystem&&P.Share){var r=await P.Filesystem.writeFile({path:name,data:data,directory:'CACHE',encoding:'utf8'});await P.Share.share({title:name,url:r.uri});return true}}catch(e){if(e&&/cancel/i.test(e.message||''))return false}
+  try{var b=new Blob([data],{type:mime||'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();return true}catch(e){say('Could not save the file');return false}
+}
+async function saveReceipt(){
+  var el=$('rcpt');if(!el)return;
+  var html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>Receipt</title><style>body{font:15px system-ui,sans-serif;padding:20px;max-width:600px;margin:auto}table{width:100%;border-collapse:collapse}td,th{padding:7px 6px;border:1px solid #bbb;text-align:left}.r{text-align:right}.red{color:#c0392b}.grn{color:#2e7d4f}.blu{color:#1f5fbf}.or{color:#c26a00}.mu{color:#777}@media print{button{display:none}}</style></head><body><p><button onclick="window.print()">Print</button></p>'+el.innerHTML+'</body></html>';
+  var fn=('receipt-'+cname(sel)+'-'+rdate).replace(/[^A-Za-z0-9-]+/g,'-')+'.html';
+  await saveFile(fn,html,'text/html');
+}
+function receiptText(){
+  var c=db.c.filter(function(c){return c.id==sel})[0];if(!c)return '';
+  var no=(db.rc||{})[c.id+'|'+rdate]||'';
+  var d=db.e.filter(function(e){return e.cid==sel&&iy(e)&&(rdate=='ALL'||e.date==rdate)});var s=sums(d);
+  var L=['Mir Shawals Kashmir - Receipt','Receipt No. '+no,c.name+' - '+(rdate=='ALL'?'All dates':rdate),''];
+  var sec=function(t,ty,f){var l=d.filter(function(e){return e.type==ty});if(l.length){L.push(t+':');l.forEach(function(e){L.push(' '+(rdate=='ALL'?e.date+' ':'')+f(e))});L.push('')}};
+  var line=function(e){return e.item+(e.rno&&e.type=='recv'?' [Receipt No. '+e.rno+']':'')+' | Qty '+m(e.qty)+' | Rate '+m(e.rate)+' | Amount '+m(e.amt)};
+  sec('Issued items','issue',function(e){return e.item+(e.rno?' [Receipt No. '+e.rno+']':'')+' | Qty '+m(e.qty)});
+  sec('Received items','recv',line);sec('Return items','ret',line);sec('Stable','stable',line);
+  sec('Payment','pay',function(e){return pmode(e)+' | Amount '+m(e.amt)});
+  L.push('Received total: '+m(s.rec),'Payment: '+m(s.pay),'Total Paid (incl. Stable): '+m(s.tpay),'Fazil: '+m(s.fz));
+  return L.join('\n');
+}
+async function shareReceipt(){
+  var t=receiptText();if(!t)return;
+  try{var P=window.Capacitor&&Capacitor.Plugins;if(P&&P.Share){await P.Share.share({title:'Receipt',text:t});return}}catch(e){return}
+  try{if(navigator.share){await navigator.share({title:'Receipt',text:t});return}}catch(e){if(e&&e.name=='AbortError')return}
+  try{await navigator.clipboard.writeText(t);say('Receipt copied. Paste it in WhatsApp or SMS.')}catch(e){askText('Copy the receipt text:',t)}
+}
+async function backup(){await saveFile('MirShawals-backup-'+today()+'.json',JSON.stringify(db),'application/json')}
+function restore(inp){
+  var f=inp.files[0];if(!f)return;var r=new FileReader();
+  r.onload=async function(){try{var o=JSON.parse(r.result);if(!Array.isArray(o.c)||!Array.isArray(o.e))throw 0;if(!await askYes('Replace all current data with this backup?'))return;db=o;save();render();say('Backup restored')}catch(e){say('This is not a valid backup file')}};
+  r.readAsText(f);inp.value='';
+}
+
+function itemTbl(cur,prev){
+  var t={};
+  function add(e,k2){if(e.type=='pay'||e.type=='stable')return;var k=e.item.toLowerCase();var r=t[k]||(t[k]={n:e.item,pi:0,ci:0,pr:0,cr:0,ca:0,rt:0,rc:0,ra:0});var c=k2!='p';if(e.type=='issue')r[c?'ci':'pi']+=e.qty;else if(e.type=='ret'){r.rt+=e.qty;if(c){r.rc+=e.qty;r.ca+=e.amt}}else{r[c?'cr':'pr']+=e.qty;if(c)r.ca+=e.amt}}
+  prev.forEach(function(e){add(e,'p')});cur.forEach(function(e){add(e,'c')});
+  var T={pi:0,ci:0,pr:0,cr:0,ca:0,rt:0,rc:0,ra:0,bal:0};
+  var rows=Object.keys(t).sort().map(function(k){var r=t[k];r.bal=r.pr+r.cr-r.pi-r.ci-r.rt;for(var f in T)T[f]+=r[f];return '<tr><td>'+h(r.n)+'</td><td class="r red">'+m(r.pi)+'</td><td class="r red">'+m(r.ci)+'</td><td class="r red"><b>'+m(r.pi+r.ci)+'</b></td><td class="r">'+m(r.pr)+'</td><td class="r">'+m(r.cr)+'</td><td class="r"><b>'+m(r.pr+r.cr)+'</b></td><td class="r or"><b>'+m(r.rt)+'</b></td><td class="r"><b>'+m(r.bal)+'</b></td></tr>'}).join('');
+  var tot=rows?'<tr><th>Total</th><th class="r red">'+m(T.pi)+'</th><th class="r red">'+m(T.ci)+'</th><th class="r red">'+m(T.pi+T.ci)+'</th><th class="r">'+m(T.pr)+'</th><th class="r">'+m(T.cr)+'</th><th class="r">'+m(T.pr+T.cr)+'</th><th class="r or">'+m(T.rt)+'</th><th class="r">'+m(T.bal)+'</th></tr>':'';
+  return '<div class="tw"><table><tr><th>Item</th><th class="r">Issued B/F</th><th class="r">Issued '+ylab()+'</th><th class="r">Issued total</th><th class="r">Recd B/F</th><th class="r">Recd '+ylab()+'</th><th class="r">Recd total</th><th class="r">Return qty</th><th class="r">Balance qty</th></tr>'+(rows+tot||'<tr><td class="mu">No items yet</td></tr>')+'</table></div><div class="mu" style="margin-top:6px">B/F = brought forward from previous years. Balance qty = Recd total − Issued total − Return qty.</div>'}
+function amtTbl(all){
+  var ys={};all.forEach(function(e){var y=ye(e);(ys[y]||(ys[y]=[])).push(e)});
+  var cl=0,tr=0,tp=0,rows=Object.keys(ys).sort().map(function(y){var x=sums(ys[y]);cl+=x.fz;tr+=x.rec;tp+=x.tpay;return '<tr><td>'+y+'</td><td class="r">'+m(x.rec)+'</td><td class="r grn">'+m(x.tpay)+'</td><td class="r"><b>'+m(cl)+'</b></td></tr>'}).join('');
+  var tot=rows?'<tr><th>Total</th><th class="r">'+m(tr)+'</th><th class="r grn">'+m(tp)+'</th><th class="r">'+m(tr-tp)+'</th></tr>':'';
+  return '<div class="tw"><table><tr><th>Year</th><th class="r">Received amt</th><th class="r">Paid amt (+Stable)</th><th class="r">Balance amt</th></tr>'+(rows+tot||'<tr><td class="mu">No entries yet</td></tr>')+'</table></div><div class="mu" style="margin-top:6px">Balance amt = Received − Paid, carried forward year to year.</div>'}
+function yrTbl(all){
+  var ys={};all.forEach(function(e){var y=ye(e);(ys[y]||(ys[y]=[])).push(e)});
+  if(yr!='ALL'&&!ys[yr])ys[yr]=[];
+  var cl=0,ib=0,rows=Object.keys(ys).sort().map(function(y){var x=ys[y],s=sums(x);var bf=cl;cl=bf+s.fz;ib+=s.bal;return '<tr'+(y==yr?' style="font-weight:700"':'')+'><td>'+y+'</td><td class="r">'+m(bf)+'</td><td class="r red">'+m(s.iss)+'</td><td class="r">'+m(s.rcq)+'</td><td class="r or">'+m(s.rtq)+'</td><td class="r"><b>'+m(ib)+'</b></td><td class="r">'+m(s.rec)+'</td><td class="r grn">'+m(s.tpay)+'</td><td class="r">'+m(cl)+'</td></tr>'}).join('');
+  return '<div class="tw"><table><tr><th>Year</th><th class="r">Opening B/F</th><th class="r">Issued qty</th><th class="r">Recd qty</th><th class="r">Return qty</th><th class="r">Item balance</th><th class="r">Recd amt</th><th class="r">Paid (+Stable)</th><th class="r">Closing</th></tr>'+rows+'</table></div><div class="mu" style="margin-top:6px">Item balance (qty) = Received − Issued − Returned, carried forward year to year. Return amounts are deducted from Recd amt. Each year\'s closing balance becomes the next year\'s opening.</div>'}
+function csum(es,cid){
+  var t={};es.forEach(function(e){if(e.type=='pay'||e.type=='stable')return;var k=e.item.toLowerCase();var r=t[k]||(t[k]={n:e.item,iq:0,rq:0,ra:0,tq:0,ta:0});if(e.type=='issue')r.iq+=e.qty;else if(e.type=='ret'){r.tq+=e.qty;r.ra+=e.amt}else{r.rq+=e.qty;r.ra+=e.amt}});
+  var rows=Object.keys(t).sort().map(function(k){var r=t[k];return '<tr><td>'+h(r.n)+'</td><td class="r red">'+m(r.iq)+'</td><td class="r">'+m(r.rq)+'</td><td class="r or">'+m(r.tq)+'</td><td class="r"><b>'+m(r.rq-r.iq-r.tq)+'</b></td></tr>'}).join('');
+  var s=sums(es),rq=0;es.forEach(function(e){if(e.type=='recv')rq+=e.qty});
+  var prev=db.e.filter(function(e){return e.cid==cid&&py(e)}),allE=db.e.filter(function(e){return e.cid==cid});
+  var cf=(tp=='item'?'<div class="card"><b>Item summary — previous years to '+ylab()+'</b>'+itemTbl(es,prev)+'</div>':'')+(tp=='amt'?'<div class="card"><b>Amount summary — all years</b>'+amtTbl(allE)+'</div>':'')+(tp=='yr'?'<div class="card"><b>Year-wise ledger</b>'+yrTbl(allE)+'</div>':'')+(tp=='cat'?'<div class="card"><b>Category summary — '+ylab()+' book</b>'+catTbl(es)+'</div>':'');
+  return cf+(tp=='sum'?'<div class="card"><b>Summary</b><div class="tw"><table><tr><th>Item</th><th class="r">Issued qty</th><th class="r">Received qty</th><th class="r">Return qty</th><th class="r">Balance qty</th></tr>'+rows+'<tr><th>Total</th><th class="r red">'+m(s.iss)+'</th><th class="r">'+m(rq)+'</th><th class="r or">'+m(s.rtq)+'</th><th class="r">'+m(s.bal)+'</th></tr></table></div><div class="tot" style="margin-top:10px"><div><span>Received</span><b>'+m(s.rec)+'</b></div><div><span>Paid (+ Stable)</span><b class="grn">'+m(s.tpay)+'</b></div><div><span>Fazil</span><b>'+m(s.fz)+'</b></div></div><div class="tot" style="margin-top:8px"><div><span>Item balance (qty, incl. B/F)</span><b>'+m(sums(prev).bal+s.bal)+'</b></div></div></div>':'')}
+function setTp(k){tp=(tp==k?'':k);render()}
+function tbar(){return '<div class="card noprint"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+[['item','📦 Item summary'],['cat','🗂️ Category'],['amt','💰 Amount summary'],['yr','📅 Year-wise'],['sum','📋 Summary'],['rc','🧾 Receipt']].map(function(b,i){return '<button class="btn'+(tp==b[0]?'':' alt')+'" style="margin-top:0'+'" onclick="setTp(\''+b[0]+'\')">'+b[1]+'</button>'}).join('')+'</div>'+(tp?'':'<div class="mu" style="margin-top:8px">Tap a button to see its details.</div>')+'</div>'}
+function receipt(c,es){
+  if(!db.rc)db.rc={};var key=c.id+'|'+rdate;if(!db.rc[key]){db.rn=(db.rn||0)+1;db.rc[key]=db.rn;save()}var no=db.rc[key];
+  var d=es.filter(function(e){return rdate=='ALL'||e.date==rdate});var s=sums(d);
+  var dp=function(e){return rdate=='ALL'?e.date+' - ':''};
+  var sec=function(t,ty,f){var l=d.filter(function(e){return e.type==ty});return l.length?'<tr><th colspan="5">'+t+'</th></tr>'+l.map(f).join(''):''};
+  var row=function(e,cls,nm,q,r,a){return '<tr'+(cls?' class="'+cls+'"':'')+'><td>'+dp(e)+nm+'</td><td>'+h(e.rno||'')+'</td><td class="r">'+q+'</td><td class="r">'+r+'</td><td class="r">'+a+'</td></tr>'};
+  var rows=sec('Issued items','issue',function(e){return row(e,'red',h(e.item),m(e.qty),'','')})+sec('Received items','recv',function(e){return row(e,'',h(e.item),m(e.qty),m(e.rate),m(e.amt))})+sec('Return items','ret',function(e){return row(e,'or',h(e.item),m(e.qty),m(e.rate),m(e.amt))})+sec('Stable','stable',function(e){return row(e,'blu',h(e.item),m(e.qty),m(e.rate),m(e.amt))})+sec('Payment','pay',function(e){return row(e,'grn',h(pmode(e)),'','',m(e.amt))});
+  var tr=function(l,v,c){return '<tr><th colspan="4">'+l+'</th><th class="r '+(c||'')+'">'+v+'</th></tr>'};
+  return '<div class="card" id="rcpt"><b>Mir Shawals Kashmir — Receipt</b><div class="mu"><b>Receipt No. '+no+'</b></div><div class="mu">'+h(c.name)+' · '+(rdate=='ALL'?'All dates':rdate)+'</div><table class="rc"><tr><th>Particular</th><th>Receipt No</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th></tr>'+rows+tr('Received total',m(s.rec))+tr('Payment',m(s.pay),'grn')+tr('Total Paid (incl. Stable)',m(s.tpay),'grn')+tr('Fazil (this date)',m(s.fz))+'</table></div>'}
+function vT(){
+  var t={};ye2().forEach(function(e){if(e.type=='pay')return;var k=e.item.toLowerCase();var r=t[k]||(t[k]={n:e.item,iq:0,rq:0,ra:0,sq:0,sa:0,tq:0,ta:0});if(e.type=='issue')r.iq+=e.qty;else if(e.type=='ret'){r.tq+=e.qty;r.ra+=e.amt}else if(e.type=='stable'){r.sq+=e.qty;r.sa+=e.amt}else{r.rq+=e.qty;r.ra+=e.amt}});
+  var rows=Object.keys(t).sort().map(function(k){var r=t[k];return '<tr><td>'+h(r.n)+'</td><td class="r red">'+m(r.iq)+'</td><td class="r">'+m(r.rq)+'</td><td class="r or">'+m(r.tq)+'</td><td class="r"><b>'+m(r.rq-r.iq-r.tq)+'</b></td></tr>'}).join('');
+  var YE=ye2();var s=sums(YE),cash=0,chq=0;YE.forEach(function(e){if(e.type=='pay'){if(e.mode=='Cheque')chq+=e.amt;else cash+=e.amt}});
+  return itbar()+(ip=='ov'?'<div class="card"><b>'+(yr=='ALL'?'All years':'Year '+yr)+'</b><div class="tot" style="margin-top:8px"><div><span>Total issued (qty)</span><b class="red">'+m(s.iss)+'</b></div><div><span>Total received (qty)</span><b>'+m(s.rcq)+'</b></div><div><span>Total return (qty)</span><b class="or">'+m(s.rtq)+'</b></div></div><div class="tot" style="margin-top:8px"><div><span>Received</span><b>'+m(s.rec)+'</b></div><div><span>Paid + Stable</span><b class="grn">'+m(s.tpay)+'</b></div></div><div class="tot" style="margin-top:8px"><div><span>Item balance (qty)</span><b>'+m(sums(db.e.filter(function(e){return inb(e.cid)&&uy(e)})).bal)+'</b></div><div><span>Fazil</span><b>'+m(s.fz)+'</b></div></div></div>':'')+
+  (ip=='it'?'<div class="card"><b>Item-wise — previous years to '+ylab()+'</b>'+itemTbl(ye2(),db.e.filter(function(e){return py(e)&&inb(e.cid)}))+'</div>':'')+(ip=='am'?'<div class="card"><b>Amount summary — all years</b>'+amtTbl(db.e.filter(function(e){return inb(e.cid)}))+'</div>':'')+(ip=='yw'?'<div class="card"><b>Year-wise ledger (all)</b>'+yrTbl(db.e.filter(function(e){return inb(e.cid)}))+'</div>':'')+
+  (ip=='ct'?'<div class="card"><b>Category summary — '+(yr=='ALL'?'All years':'Year '+yr)+'</b>'+catTbl(ye2())+'</div>':'')+(ip=='tt'?'<div class="card"><b>Item-wise totals</b><div class="tw"><table><tr><th>Item</th><th class="r">Issued qty</th><th class="r">Received qty</th><th class="r">Return qty</th><th class="r">Balance qty</th></tr>'+(rows||'<tr><td class="mu">No items yet</td></tr>')+'</table></div></div>':'')}
+function setIp(k){ip=(ip==k?'':k);render()}
+function itbar(){return '<div class="card noprint"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+[['ov','📊 Overview'],['it','📦 Item-wise B/F'],['ct','🗂️ Category'],['am','💰 Amount summary'],['yw','📅 Year-wise'],['tt','🧾 Item-wise totals']].map(function(b,i){return '<button class="btn'+(ip==b[0]?'':' alt')+'" style="margin-top:0'+'" onclick="setIp(\''+b[0]+'\')">'+b[1]+'</button>'}).join('')+'</div>'+(ip?'':'<div class="mu" style="margin-top:8px">Tap a button to see its details.</div>')+'</div>'}
+/* ===== Import from Excel / CSV ===== */
+function impCard(){var M=bk=='m',w=M?'merchants':'customers';return '<div class="card"><b>Import from Excel / CSV</b><div class="mu">Add many '+w+' or ledger entries at once from an .xlsx, .xls or .csv file. First row must have column headings.</div><label>What to import</label><select id="imk"><option value="c">'+(M?'Merchants':'Customers')+' (name, mobile, address)</option><option value="e">Entries (issue / received / stable / payment)</option></select><label>Choose file</label><input type="file" accept=".xlsx,.xls,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" onchange="impFile(this)"><button class="btn alt" onclick="impTpl()">Download sample file (CSV)</button></div>'}
+function impTpl(){var k=$('imk').value;var d=k=='c'?'Name,Mobile,Address\nAbdul Rashid,9876543210,Srinagar\n':'Customer,Date,Type,Item,Category,Qty,Rate,Amount,Receipt No,Mode,Cheque No\nAbdul Rashid,2026-12-01,Issue,Pashmina Shawl,Pashmina,10,,,R100,,\nAbdul Rashid,2026-12-05,Received,Pashmina Shawl,Pashmina,8,1500,,R101,,\nAbdul Rashid,2026-12-06,Stable,Silk Stole,,3.5,800,,,,\nAbdul Rashid,2026-12-06,Return,Pashmina Shawl,Pashmina,1,1500,,,,\nAbdul Rashid,2026-12-07,Payment,,,,,5000,,Cash,\n';saveFile(k=='c'?'sample-customers.csv':'sample-entries.csv',d,'text/csv')}
+function impFile(inp){var f=inp.files[0];if(!f)return;var k=$('imk').value,isCsv=/\.csv$/i.test(f.name),r=new FileReader();
+  r.onerror=function(){say('Could not read this file.')};
+  r.onload=function(){try{var rows;
+    if(isCsv){var t=String(r.result).replace(/^\uFEFF/,'');rows=csvRows(t)}
+    else{if(!window.XLSX)return say('The Excel reader could not load (internet is needed once). Save your sheet as CSV and choose that file instead.');var wb=XLSX.read(r.result,{type:'array'});rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:''})}
+    impRun(k,rows)}catch(e){say('This file could not be read. Check that it is a valid Excel or CSV file.')}inp.value=''};
+  if(isCsv)r.readAsText(f);else r.readAsArrayBuffer(f)}
+function impHdr(R){var i=0;while(i<R.length&&!R[i].some(function(x){return String(x).trim()!==''}))i++;return i}
+function impCol(H,re){return H.findIndex(function(x){return re.test(x)})}
+function impDate(v){if(v===''||v==null)return today();if(typeof v=='number'){if(v>20000&&window.XLSX){var o=XLSX.SSF.parse_date_code(v);if(o)return o.y+'-'+('0'+o.m).slice(-2)+'-'+('0'+o.d).slice(-2)}return ''}
+  var s=String(v).trim(),a;if(a=s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/))return a[1]+'-'+('0'+a[2]).slice(-2)+'-'+('0'+a[3]).slice(-2);
+  if(a=s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})/)){var y=a[3].length==2?'20'+a[3]:a[3];return y+'-'+('0'+a[2]).slice(-2)+'-'+('0'+a[1]).slice(-2)}return ''}
+function impNum(v){if(typeof v=='number')return v;return Number(String(v).replace(/[,\s₹]/g,''))||0}
+async function impRun(k,R){var M=bk=='m',kind=M?'m':'c',hi=impHdr(R);if(hi>=R.length)return say('The file is empty.');
+  var H=R[hi].map(function(x){return String(x).trim().toLowerCase()}),D=R.slice(hi+1).filter(function(r){return r.some(function(x){return String(x).trim()!==''})});
+  var base=Date.now(),seq=0;function nid(){return base+(seq++)}
+  if(k=='c'){
+    var ni=impCol(H,/^(name|customer|customer name|merchant|merchant name|party)$/),mi=impCol(H,/mobile|phone|tel|contact/),ai=impCol(H,/addr|place|city|village/);
+    if(ni<0)return say('Column "Name" was not found in the first row. Use the sample file as a guide.');
+    var have={};db.c.forEach(function(c){if((c.kind=='m')==M)have[String(c.name).trim().toLowerCase()]=1});
+    var add=[],skip=0;D.forEach(function(r){var nm=String(r[ni]||'').trim();if(!nm)return;var key=nm.toLowerCase();if(have[key]){skip++;return}have[key]=1;add.push({id:nid(),kind:kind,name:nm,mobile:mi>=0?String(r[mi]||'').trim():'',addr:ai>=0?String(r[ai]||'').trim():''})});
+    if(!add.length)return say('No new '+(M?'merchants':'customers')+' to import.'+(skip?' '+skip+' already exist.':''));
+    if(!await askYes('Import '+add.length+' new '+(M?'merchants':'customers')+'?'+(skip?' ('+skip+' already exist and will be skipped.)':'')))return;
+    db.c=db.c.concat(add);save();render();return say(add.length+' '+(M?'merchants':'customers')+' imported.')}
+  var ci=impCol(H,/^(customer|customer name|merchant|merchant name|name|party)$/),di=impCol(H,/date/),ti=impCol(H,/^(type|entry|entry type)$/),cg=impCol(H,/^(category|cat)$/),ii=impCol(H,/item|particular|product|description/),qi=impCol(H,/^(qty|quantity)$/),ri=impCol(H,/rate|price/),ai2=impCol(H,/amount|amt|total/),rn=impCol(H,/receipt|rno|bill/),mo=impCol(H,/^(mode|payment mode)$/),ck=impCol(H,/cheque|chq/);
+  if(ci<0||ti<0)return say('Columns "Customer" and "Type" are needed in the first row. Use the sample file as a guide.');
+  var map={};db.c.forEach(function(c){if((c.kind=='m')==M)map[String(c.name).trim().toLowerCase()]=c.id});
+  var newC=[],ents=[],bad=0;
+  D.forEach(function(r){var nm=String(r[ci]||'').trim(),tp=String(r[ti]||'').toLowerCase(),t=/stab/.test(tp)?'stable':/issu/.test(tp)?'issue':/ret/.test(tp)?'ret':/rec/.test(tp)?'recv':/pay|paid|cash|cheque|chq/.test(tp)?'pay':'';
+    var dt=impDate(di>=0?r[di]:'');if(!nm||!t||!dt){bad++;return}
+    var key=nm.toLowerCase();if(!map[key]){var c={id:nid(),kind:kind,name:nm,mobile:'',addr:''};newC.push(c);map[key]=c.id}
+    var e={id:nid(),cid:String(map[key]),type:t,date:dt};
+    if(t=='pay'){e.amt=impNum(ai2>=0?r[ai2]:0);if(!e.amt){bad++;return}var md=mo>=0?String(r[mo]||'').trim():'';e.chq=ck>=0?String(r[ck]||'').trim():'';e.mode=/chq|cheque/i.test(md)||(e.chq&&!md)||/chq|cheque/.test(tp)?'Cheque':'Cash';if(e.mode=='Cheque'&&!e.chq){bad++;return}}
+    else{e.item=ii>=0?String(r[ii]||'').trim():'';e.qty=impNum(qi>=0?r[qi]:0);if(rn>=0&&String(r[rn]||'').trim())e.rno=String(r[rn]).trim();if(cg>=0&&t!='stable'&&String(r[cg]||'').trim())e.cat=String(r[cg]).trim();if(!e.item||!e.qty){bad++;return}
+      if(t=='ret'){e.rate=impNum(ri>=0?r[ri]:0);e.amt=-Math.abs(impNum(ai2>=0?r[ai2]:0)||e.qty*e.rate)}
+      if(t=='recv'){e.rate=impNum(ri>=0?r[ri]:0);e.amt=impNum(ai2>=0?r[ai2]:0)||e.qty*e.rate}
+      if(t=='stable'){e.rawq=e.qty;e.qty=sr(e.qty);if(!e.qty){bad++;return}e.rate=impNum(ri>=0?r[ri]:0);e.amt=Math.round(e.qty*e.rate*100)/100}}
+    ents.push(e)});
+  if(!ents.length)return say('No valid entries found.'+(bad?' '+bad+' rows had missing or wrong data (customer, date, type, item, quantity or amount).':''));
+  if(!await askYes('Import '+ents.length+' entries'+(newC.length?' and create '+newC.length+' new '+(M?'merchants':'customers'):'')+'?'+(bad?' ('+bad+' rows will be skipped because of missing data.)':'')))return;
+  db.c=db.c.concat(newC);db.e=db.e.concat(ents);save();render();say(ents.length+' entries imported.')}
+render();showLock();
+</script></body></html>
